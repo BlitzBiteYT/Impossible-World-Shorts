@@ -1,8 +1,12 @@
 # Impossible World Shorts
 
-Create original vertical animated stories about a child living under one unusual rule. This repository includes an agent skill, an R6 actor generator, examples, a shot and caption compiler, a private voice integration and an asset delivery workflow.
+Create original vertical animated stories about a child living under one unusual rule. This repository includes two agent skills, an R6 actor generator, examples, a shot and caption compiler, a private voice integration and an asset delivery workflow.
 
-## Get started
+## Create assets
+
+In Astra, open this repository and describe the assets you want. For example, “Make four original R6 town residents.” The [asset generator](.agents/skills/build-iws-assets/SKILL.md) handles references, modeling, PNG sheets, Blender checks and delivery. Use `$build-iws-assets` to select it explicitly. Add “local only” to skip Drive delivery. Blender and a connected Drive account are needed for the full workflow.
+
+## Create a short
 
 Open this repository in an agent workspace. Astra can follow [AGENTS.md](AGENTS.md). Other agents can load [SKILL.md](.agents/skills/direct-impossible-worlds/SKILL.md) directly.
 

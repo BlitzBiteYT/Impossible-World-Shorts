@@ -1,0 +1,4 @@
+interface:
+  display_name: "Impossible World Shorts Assets"
+  short_description: "Build original R6 town models, props and effects"
+  default_prompt: "Use $build-iws-assets to create the requested original models, verify them in Blender and deliver the asset pack."
