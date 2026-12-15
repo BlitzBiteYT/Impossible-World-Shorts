@@ -1,0 +1,14 @@
+interface:
+  display_name: Impossible World Shorts
+  short_description: Write and direct rule-driven 3D story shorts
+  default_prompt: Use $direct-impossible-worlds to create a complete vertical animated
+    story about a town where every lie changes the tide.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
