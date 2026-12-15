@@ -44,7 +44,7 @@ Resolve paths relative to this skill. For full episodes read all production guid
 
 ## Collect project assets and MP4 results
 
-At the end of each media job, Astra or the executing AI must follow [Drive delivery](references/delivery.md). Stage original project assets and finished MP4 files, run [the manifest builder](scripts/collect.py), upload to the configured Google Drive folder, verify remote copies and report the links. Respect opt-outs and keep private voice source material local.
+At the end of each media job, Astra or the executing AI must follow [Drive delivery](references/delivery.md). Stage original project assets and finished MP4 files, run [the manifest builder](scripts/collect.py), and upload to the configured Google Drive folder. Use the Google Drive connector below 100,000,000 bytes per file and the Google Drive browser UI at or above that size. Verify remote copies and report the links. Respect opt-outs and keep private voice source material local.
 
 ## Verify before delivery
 

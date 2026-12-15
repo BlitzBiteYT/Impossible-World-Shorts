@@ -10,6 +10,12 @@ CATEGORIES = {"renders","rigs","scenes","props","textures","audio","previews","s
 EXT = set("mp4 mov webm blend fbx gltf glb obj mtl bin abc usd usdc usda usdz dae ply stl bvh png jpg jpeg webp svg tif tiff exr hdr psd kra gif wav aac mp3 m4a ogg flac mid py js md txt csv json tsv srt vtt ass edl xml fcpxml kdenlive drp prproj aep otio blendfile ttf otf pdf".split())
 BLOCK = {"replica","stems","voice-replica","1.7b-base","settings.json","credentials.json","token.json","node_modules","__pycache__","mix.wav","wide.wav","speaker.onnx"}
 
+BROWSER_THRESHOLD = 100_000_000
+
+def upload_method(size_bytes):
+    """Select the transport for one file using decimal MB."""
+    return "browser" if size_bytes >= BROWSER_THRESHOLD else "connector"
+
 def check(ok, why):
     if not ok:
         raise SystemExit(why)
@@ -32,6 +38,7 @@ def index(root, assets_only=False):
             for block in iter(lambda:f.read(1024*1024),b''):
                 h.update(block)
         item=dict(path=rel.as_posix(),bytes=p.stat().st_size,sha256=h.hexdigest())
+        item['upload_method'] = upload_method(item['bytes'])
         if rel.parts[0]=='renders' and p.suffix.lower()=='.mp4':
             meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries',
                 'stream=codec_type,codec_name,width,height,avg_frame_rate:format=duration,format_name','-of','json',str(p)]))
@@ -40,7 +47,7 @@ def index(root, assets_only=False):
             item['video']=meta
         files.append(item)
     check(files and (assets_only or any('video' in f for f in files)), 'Missing finished MP4 under renders/. Use --assets-only for a non-video job.')
-    manifest={'version':1,'files':files}
+    manifest={'version':2,'files':files}
     dest=root/'manifest.json'
     data=json.dumps(manifest,indent=2,ensure_ascii=False)+'\n'
     check(not dest.exists() or dest.read_text()==data,'Delivery changed. Create a new revision directory.')

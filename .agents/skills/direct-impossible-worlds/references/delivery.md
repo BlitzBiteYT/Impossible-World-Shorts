@@ -13,8 +13,26 @@ Use the Drive folder explicitly selected by the user for this project or the tru
 3. Exclude source videos, other people's assets without redistribution permission, private conditioning recordings, full stems, reference transcripts, model weights, auth data, secrets, local config, personal metadata, environment files, caches and temporary render frames. Do not upload the entire skill, voice workspace, checkout or scratch folder. Inspect scripts and file contents for sensitive information. The filename checks are supplemental.
 4. Run `python3 "$SKILL/scripts/collect.py" "$DELIVERY"` with FFprobe installed. For assets without a video add --assets-only. Require a playable MP4 for video jobs. Inspect duration, dimensions, audio, first/last frames and sync. Check manifest.json for every requested file, byte size and SHA-256.
 
-## Upload, verify and report
+## Upload each file by size
 
-Use the connected Google Drive write tools. List the exact destination, then create or reuse a single project folder. Recreate each manifest subdirectory beneath it. For each file use its absolute staged path and the verified parent ID. Never omit the MP4, send only a link, replace all files with a ZIP, or upload to My Drive root. Upload the manifest last. No sharing changes or deletions.
+Astra performs the transfers during the production job. The manifest builder only plans them. Use the Drive connector to list the authorized destination, create or reuse the project and category folders, and record the verified parent IDs. Check for prior copies before each upload. Keep every file intact, including playable MP4s and editable Blender files. Never change sharing, overwrite an existing version, or upload to My Drive root.
 
-On retry compare the name, parent, byte count and SHA-256 in Drive metadata against the manifest. Skip identical files. If existing content differs or is ambiguous, use a new revision and preserve the prior file. Retry only missing items after checking remote state. Confirm folder IDs, sizes and available checksums, and verify each MP4 has a Drive file URL. If Drive is still processing a preview, distinguish that from byte verification. Return links to the project folder and each MP4. For a partial upload list missing files and keep the local manifest. If Drive access is unavailable keep the curated output locally and state that upload is pending. Never claim that future autonomous uploads occur without a running agent and authorized Drive access.
+Read each local file's exact byte count, including manifest.json itself. Use decimal MB. Route independently of folder size, extension or total delivery size. Verify the file still matches its staged size and SHA-256 before transfer. Follow the manifest's upload_method for each asset. For older manifests calculate it from bytes.
+
+| File size | upload_method | Action |
+| --- | --- | --- |
+| Under 100,000,000 bytes | connector | Use the connected Google Drive upload action with the absolute staged path and exact parent ID. |
+| At least 100,000,000 bytes | browser | Go straight to the Google Drive website and upload the original file through the browser. Never try the connector for its bytes. |
+
+If the connector rejects a smaller file specifically for size or payload length, check for an existing remote copy first. If missing, use the browser. On a timeout inspect Drive and any active transfer before retrying. A denial of authorization, safety review, or sharing permission must be resolved separately. Do not switch methods to evade it.
+
+### Browser procedure
+
+1. Use the authorized browser's documented upload workflow. Check its file sharing and upload instructions. If necessary copy just the approved file into a private browser-accessible staging directory, retain its basename and verify its size and hash. Do not load the whole file into a prompt or encode it as text.
+2. Open the exact category folder in Google Drive using its verified URL. Confirm the active account has write access and the URL matches the intended folder ID. If sign-in is required, use the supported secure sign-in or takeover flow. Keep other transfers moving when possible.
+3. In Drive use **New → File upload**. Register the file chooser before clicking File upload. Select the exact local file and wait for Drive to report completion. Monitor progress and do not close the tab early. Never rely on the chooser closing as proof of upload.
+4. If the browser cannot access the file, the session expires or the transfer stalls, check remote status before retrying. Preserve the original and report pending files if blocked. Do not downscale, recompress, split or replace the master to fit a limit.
+
+## Verify and report
+
+Use connector metadata for both routes. Compare filename, parent folder ID, byte count and SHA-256 when available. Skip exact matches. If a checksum is unavailable say what was checked. If content differs or a name is ambiguous, preserve the existing item and use a new revision. Retry only missing items. Upload manifest.json last after verifying all its listed files, applying the same size rule. Verify the manifest too. Return the project folder and direct MP4 links. Separate preview processing from transfer completion. For partial delivery list pending files and keep the local manifest. Never claim success based only on staging.

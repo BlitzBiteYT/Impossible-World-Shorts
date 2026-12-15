@@ -13,7 +13,7 @@ The [R6 guide](.agents/skills/direct-impossible-worlds/references/r6.md) include
 ## Private configuration
 
 - **Voice** — Use the owner's installed Full V3 pack or set IWS_VOICE_ASSETS to its private assets directory. Follow the [voice guide](.agents/skills/direct-impossible-worlds/references/voice.md). Initial setup downloads approximately 4.54 GB of public Qwen weights and reuses them on later runs. The reference recordings and speaker model are excluded from this public repository.
-- **Drive** — Connect Google Drive in the agent workspace. Supply an authorized destination there or set IWS_DRIVE_FOLDER_ID in the private runtime environment. Keep folder links and credentials out of Git. The agent performs uploads when it runs a production job. No background service is required.
+- **Drive** — Connect Google Drive in the agent workspace. Supply an authorized destination there or set IWS_DRIVE_FOLDER_ID in the private runtime environment. Keep folder links and credentials out of Git. The agent performs uploads when it runs a production job. Upload each file below 100 MB through the Drive connector. At 100 MB (100,000,000 bytes) or more, use Google Drive in an authenticated browser. Verify both routes through Drive metadata. No background service is required.
 - **Delivery** — Follow the [collection guide](.agents/skills/direct-impossible-worlds/references/delivery.md). Python 3.10+ and FFprobe index each curated delivery. Use a new project folder per version. The finished MP4 stays independently playable alongside editable files.
 
 ## Local checks
